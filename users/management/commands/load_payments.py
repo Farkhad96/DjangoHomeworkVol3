@@ -40,10 +40,12 @@ class Command(BaseCommand):
 
         course1, _ = Course.objects.get_or_create(
             title="Python Basics",
+            owner=user,
             defaults={"description": "Базовый курс по Python"},
         )
         course2, _ = Course.objects.get_or_create(
             title="Django Advanced",
+            owner=user2,
             defaults={"description": "Продвинутый курс по Django"},
         )
 
@@ -51,6 +53,7 @@ class Command(BaseCommand):
             course=course1,
             title="Введение в Python",
             defaults={
+                "owner": user,
                 "description": "Первый урок",
                 "video_link": "https://youtube.com/watch?v=lesson1",
             },
@@ -59,6 +62,7 @@ class Command(BaseCommand):
             course=course1,
             title="Переменные и типы данных",
             defaults={
+                "owner": user,
                 "description": "Второй урок",
                 "video_link": "https://youtube.com/watch?v=lesson2",
             },
@@ -67,6 +71,7 @@ class Command(BaseCommand):
             course=course2,
             title="DRF ViewSets",
             defaults={
+                "owner": user2,
                 "description": "Урок по ViewSets",
                 "video_link": "https://youtube.com/watch?v=lesson3",
             },

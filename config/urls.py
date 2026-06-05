@@ -20,14 +20,18 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import TokenRefreshView
 
 from materials.views import CourseViewSet
+from users.views import CustomTokenObtainPairView
 
 router = DefaultRouter()
 router.register("courses", CourseViewSet, basename="course")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/token/", CustomTokenObtainPairView.as_view(), name="token_obtain_pair"),
+    path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("api/", include(router.urls)),
     path("api/", include("materials.urls")),
     path("api/", include("users.urls")),
