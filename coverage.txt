@@ -1,0 +1,42 @@
+Name                                                     Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------------
+config/__init__.py                                           0      0   100%
+config/asgi.py                                               4      4     0%   10-16
+config/settings.py                                          23      0   100%
+config/urls.py                                              13      1    92%   41
+config/wsgi.py                                               4      4     0%   10-16
+manage.py                                                   11      2    82%   12-13
+materials/__init__.py                                        0      0   100%
+materials/admin.py                                          15      0   100%
+materials/apps.py                                            3      0   100%
+materials/migrations/0001_initial.py                         6      0   100%
+materials/migrations/0002_course_owner_lesson_owner.py      15      2    87%   15-16
+materials/migrations/0003_subscription.py                    6      0   100%
+materials/migrations/__init__.py                             0      0   100%
+materials/models.py                                         35      3    91%   24, 53, 81
+materials/paginators.py                                      5      0   100%
+materials/permissions.py                                    18      0   100%
+materials/serializers.py                                    36      2    94%   13, 64
+materials/tests.py                                         199      0   100%
+materials/urls.py                                            3      0   100%
+materials/validators.py                                     21      2    90%   14, 35
+materials/views.py                                          64      0   100%
+users/__init__.py                                            0      0   100%
+users/admin.py                                              16      0   100%
+users/apps.py                                                3      0   100%
+users/filters.py                                             9      0   100%
+users/management/__init__.py                                 0      0   100%
+users/management/commands/__init__.py                        0      0   100%
+users/management/commands/load_payments.py                  30     30     0%   1-139
+users/managers.py                                           19      9    53%   7, 15-24
+users/migrations/0001_initial.py                             5      0   100%
+users/migrations/0002_payment.py                             6      0   100%
+users/migrations/__init__.py                                 0      0   100%
+users/models.py                                             38      3    92%   30, 79-80
+users/permissions.py                                         5      0   100%
+users/serializers.py                                        42      0   100%
+users/tests.py                                              49      0   100%
+users/urls.py                                                7      0   100%
+users/views.py                                              42      3    93%   34, 38-39
+--------------------------------------------------------------------------------------
+TOTAL                                                      752     65    91%
