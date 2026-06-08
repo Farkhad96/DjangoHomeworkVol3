@@ -20,6 +20,11 @@ class Course(models.Model):
         default=0,
         verbose_name="Цена",
     )
+    updated_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name="Дата последнего обновления",
+    )
 
     class Meta:
         verbose_name = "Курс"

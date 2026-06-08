@@ -4,6 +4,7 @@ from rest_framework import generics, permissions, response, status, views, views
 
 from materials.models import Course, Lesson, Subscription
 from materials.paginators import MaterialsPagination
+from materials.services import should_send_course_notification, trigger_course_update_notification
 from materials.permissions import (
     IsNotModerator,
     IsOwner,
@@ -40,6 +41,13 @@ class CourseViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+
+    def perform_update(self, serializer):
+        instance = serializer.instance
+        notify = should_send_course_notification(instance)
+        course = serializer.save()
+        if notify:
+            trigger_course_update_notification(course)
 
     def get_permissions(self):
         if self.action == "create":
@@ -92,6 +100,14 @@ class LessonRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
         if is_moderator(self.request.user):
             return queryset
         return queryset.filter(owner=self.request.user)
+
+    def perform_update(self, serializer):
+        lesson = serializer.instance
+        course = lesson.course
+        notify = should_send_course_notification(course)
+        serializer.save()
+        if notify:
+            trigger_course_update_notification(course)
 
     def get_permissions(self):
         if self.request.method == "DELETE":
