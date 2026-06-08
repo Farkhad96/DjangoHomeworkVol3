@@ -18,7 +18,42 @@ class PaymentSerializer(serializers.ModelSerializer):
             "lesson",
             "amount",
             "payment_method",
+            "stripe_product_id",
+            "stripe_price_id",
+            "stripe_session_id",
+            "payment_url",
+            "stripe_status",
         ]
+        read_only_fields = fields
+
+
+class StripePaymentCreateSerializer(serializers.Serializer):
+    course_id = serializers.IntegerField(help_text="ID курса для оплаты")
+
+
+class StripePaymentResponseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Payment
+        fields = [
+            "id",
+            "user",
+            "course",
+            "amount",
+            "payment_method",
+            "stripe_product_id",
+            "stripe_price_id",
+            "stripe_session_id",
+            "payment_url",
+            "stripe_status",
+            "payment_date",
+        ]
+
+
+class StripePaymentStatusSerializer(serializers.Serializer):
+    payment_id = serializers.IntegerField()
+    stripe_status = serializers.CharField()
+    session_status = serializers.CharField()
+    payment_status = serializers.CharField()
 
 
 class UserPublicSerializer(serializers.ModelSerializer):

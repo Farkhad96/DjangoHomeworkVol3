@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework import generics, permissions, response, status, views, viewsets
 
 from materials.models import Course, Lesson, Subscription
@@ -12,6 +13,21 @@ from materials.permissions import (
 from materials.serializers import CourseSerializer, LessonSerializer
 
 
+@extend_schema_view(
+    list=extend_schema(
+        tags=["Курсы"],
+        summary="Список курсов",
+        parameters=[
+            OpenApiParameter("page", int, description="Номер страницы"),
+            OpenApiParameter("page_size", int, description="Количество на странице"),
+        ],
+    ),
+    retrieve=extend_schema(tags=["Курсы"], summary="Детали курса"),
+    create=extend_schema(tags=["Курсы"], summary="Создание курса"),
+    update=extend_schema(tags=["Курсы"], summary="Обновление курса"),
+    partial_update=extend_schema(tags=["Курсы"], summary="Частичное обновление курса"),
+    destroy=extend_schema(tags=["Курсы"], summary="Удаление курса"),
+)
 class CourseViewSet(viewsets.ModelViewSet):
     serializer_class = CourseSerializer
     pagination_class = MaterialsPagination
@@ -37,6 +53,14 @@ class CourseViewSet(viewsets.ModelViewSet):
         return [permission() for permission in permission_classes]
 
 
+@extend_schema(
+    tags=["Уроки"],
+    summary="Список и создание уроков",
+    parameters=[
+        OpenApiParameter("page", int, description="Номер страницы"),
+        OpenApiParameter("page_size", int, description="Количество на странице"),
+    ],
+)
 class LessonListCreateAPIView(generics.ListCreateAPIView):
     serializer_class = LessonSerializer
     pagination_class = MaterialsPagination
@@ -56,6 +80,10 @@ class LessonListCreateAPIView(generics.ListCreateAPIView):
         return [permissions.IsAuthenticated()]
 
 
+@extend_schema(
+    tags=["Уроки"],
+    summary="Получение, обновление и удаление урока",
+)
 class LessonRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = LessonSerializer
 
@@ -71,6 +99,24 @@ class LessonRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
         return [permissions.IsAuthenticated(), IsOwnerOrModerator()]
 
 
+@extend_schema(
+    tags=["Подписки"],
+    summary="Подписка/отписка на курс",
+    description="Переключает подписку текущего пользователя на курс.",
+    request={
+        "application/json": {
+            "type": "object",
+            "properties": {"course_id": {"type": "integer"}},
+            "required": ["course_id"],
+        }
+    },
+    responses={
+        200: {
+            "type": "object",
+            "properties": {"message": {"type": "string"}},
+        }
+    },
+)
 class CourseSubscriptionAPIView(views.APIView):
     permission_classes = [permissions.IsAuthenticated]
 

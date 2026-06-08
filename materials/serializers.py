@@ -50,6 +50,7 @@ class CourseSerializer(serializers.ModelSerializer):
             "title",
             "preview",
             "description",
+            "price",
             "lessons_count",
             "lessons",
             "is_subscribed",

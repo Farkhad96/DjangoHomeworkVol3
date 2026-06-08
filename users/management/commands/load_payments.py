@@ -41,12 +41,18 @@ class Command(BaseCommand):
         course1, _ = Course.objects.get_or_create(
             title="Python Basics",
             owner=user,
-            defaults={"description": "Базовый курс по Python"},
+            defaults={
+                "description": "Базовый курс по Python",
+                "price": Decimal("5000.00"),
+            },
         )
         course2, _ = Course.objects.get_or_create(
             title="Django Advanced",
             owner=user2,
-            defaults={"description": "Продвинутый курс по Django"},
+            defaults={
+                "description": "Продвинутый курс по Django",
+                "price": Decimal("7000.00"),
+            },
         )
 
         lesson1, _ = Lesson.objects.get_or_create(

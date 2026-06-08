@@ -33,9 +33,20 @@ class User(AbstractBaseUser, PermissionsMixin):
 class Payment(models.Model):
     PAYMENT_METHOD_CASH = "cash"
     PAYMENT_METHOD_TRANSFER = "transfer"
+    PAYMENT_METHOD_STRIPE = "stripe"
     PAYMENT_METHOD_CHOICES = [
         (PAYMENT_METHOD_CASH, "Наличные"),
         (PAYMENT_METHOD_TRANSFER, "Перевод на счет"),
+        (PAYMENT_METHOD_STRIPE, "Stripe"),
+    ]
+
+    STATUS_PENDING = "pending"
+    STATUS_PAID = "paid"
+    STATUS_CANCELED = "canceled"
+    STATUS_CHOICES = [
+        (STATUS_PENDING, "Ожидает оплаты"),
+        (STATUS_PAID, "Оплачен"),
+        (STATUS_CANCELED, "Отменён"),
     ]
 
     user = models.ForeignKey(
@@ -68,6 +79,24 @@ class Payment(models.Model):
         max_length=20,
         choices=PAYMENT_METHOD_CHOICES,
         verbose_name="Способ оплаты",
+    )
+    stripe_product_id = models.CharField(
+        max_length=255, blank=True, default="", verbose_name="Stripe Product ID"
+    )
+    stripe_price_id = models.CharField(
+        max_length=255, blank=True, default="", verbose_name="Stripe Price ID"
+    )
+    stripe_session_id = models.CharField(
+        max_length=255, blank=True, default="", verbose_name="Stripe Session ID"
+    )
+    payment_url = models.URLField(
+        blank=True, default="", verbose_name="Ссылка на оплату"
+    )
+    stripe_status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default=STATUS_PENDING,
+        verbose_name="Статус Stripe",
     )
 
     class Meta:
